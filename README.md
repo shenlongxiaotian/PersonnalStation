@@ -1,7 +1,7 @@
-# 开放影视库 · 订阅源（Internet Archive）
+# PersonnalStation · 订阅源与验证流水线
 
-这个目录是一份**已经跑通**的订阅（`subscription.json` + `open-archive.js`），
-以及把它从零做出来的方法。下面先说机制，再说怎么用。
+这个目录有一份**已经跑通**的基础订阅（`subscription.json` + `open-archive.js`），
+以及把候选池变成新版订阅的完整方法。下面先说机制，再说怎么用。
 
 ---
 
@@ -219,6 +219,71 @@ open-archive.yxjs  JavaScript · key k1 · 2.4 KB
 | `subscription.json` | 订阅入口。`sites` 点播 + `lives` 直播 |
 | `open-archive.js` | 源实现，120 行，只依赖 `req()` |
 | `ingest/` | 上游登记表、抓取/归一化脚本和说明（见 `ingest/README.md`） |
-| `pool/` | 去重、脱敏后的候选池 `candidates.json`（只登记，尚未探测可用性） |
+| `pool/` | 去重、脱敏后的候选池 `candidates.json`（只登记，不代表可用） |
+| `probe/run.mjs` | 对直连 API 候选做 L1–L4 探测，写 `probe/results.json` |
+| `probe/results.json` | 最近一次探测快照：只有结果、host、耗时，不含片名或播放直链 |
+| `build.mjs` | 只把通过 L4 的候选编进新订阅 |
+| `dist/` | 生成的新版订阅，`subscription.json` 与它依赖的 `open-archive.js` 同目录 |
 | `package.json` | 零依赖采集脚本的 npm 入口 |
 | `README.md` | 本文件 |
+
+---
+
+## 十一、验证版订阅（新版）
+
+这份订阅在原有开放影视库与两条直播之外，加入了本地**直连**实测走通
+`接口 → 详情 → 播放地址 → HLS 媒体首字节`的 CMS API 源。
+
+新订阅地址（jsDelivr，推荐）：
+
+```
+https://cdn.jsdelivr.net/gh/shenlongxiaotian/PersonnalStation@main/dist/subscription.json
+```
+
+备用地址（GitHub Raw）：
+
+```
+https://raw.githubusercontent.com/shenlongxiaotian/PersonnalStation/main/dist/subscription.json
+```
+
+这是 2026-12-15 的单次冷测快照（无代理），名单和延迟不代表以后也如此。
+`open-archive` 仍保留；`dist/open-archive.js` 就是给相对路径 `./open-archive.js` 用的。
+
+| 源 | 探测分（满分 100） | `ac=list` 总耗时 | HLS 到分片首字节累计 |
+|---|---:|---:|---:|
+| 艾旦 | 87 | 2.27s | 0.74s |
+| 金鹰 | 83 | 2.58s | 1.92s |
+| 优质 | 77 | 3.41s | 2.26s |
+| 360 | 77 | 3.47s | 2.50s |
+| 无尽 | 75 | 1.47s | 4.06s |
+
+### 怎么重跑
+
+```sh
+node probe/run.mjs     # 探测 21 个直连候选；默认强制直连
+node build.mjs         # 只把 L1–L4 全过（qualified: true）的源写进 dist/
+```
+
+（等价的 npm 入口：`npm run probe`、`npm run build`、`npm run subscription`。
+如需本地走 Clash 等代理，可给 `probe/run.mjs` 加 `--proxy http://127.0.0.1:7897`；
+默认探测是直连，结果里的 `options.usedProxy` 会记录是否走代理。）
+
+`probe` 只处理 `pool/candidates.json` 里 `probeClass` 为 `cms-http` /
+`remote-json` 的候选（当前 21 个）；脚本和 spider 包不执行。四道关：
+
+1. **L1 结构**：`?ac=list` 返回 2xx JSON，`code=1`，`list` 非空且条目有 id/名称。
+2. **L2 延迟**：同一次 `ac=list` 的 `time_total` 不超过 5s。
+3. **L3 取链**：取列表第一条样本的 `vod_id` 请求 `ac=detail`，能从
+   `vod_play_url` 解出 http(s) 的 m3u8 或媒体地址。
+4. **L4 首字节**：请求播放地址；HLS 走 master → 最低码率 variant → 首个分片，
+   直接文件读首个数据块；必须 2xx、非 HTML、拿到非空媒体字节。
+
+每关计分 30 / 20 / 20 / 30（L2、L4 按耗时分档，最高分别为 20、30；总分 100）。
+`stage` 是最高**连续**通过阶段，只有 `stage === "L4"` 才会被 `build.mjs` 收进新版。
+另外用 `yingxia.cmd check dist/subscription.json --runtime api` 按真实查看器流程
+（home → category → search → detail → play → media）复检：
+5/5 完整链路通过；其中「无尽」的搜索接口即使换关键词也返回 HTTP 403，
+所以发布时把它的 `searchable`/`quickSearch` 设为 0——可浏览/详情/播放，但不参与搜索。
+
+限制：这是本机、单次、非真机的探测；不验证画质、字幕、每个分类每一集或版权授权。
+第三方采集站的内容不是本仓库审核过的，采集站挂掉或换域名也会随时失效。

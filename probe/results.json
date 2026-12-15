@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T12:26:58.358Z",
+  "candidateSet": {
+    "totalInPool": 501,
+    "eligible": 21,
+    "classes": [
+      "cms-http",
+      "remote-json"
+    ]
+  },
+  "options": {
+    "timeoutMs": 15000,
+    "mediaTimeoutMs": 12000,
+    "l2MaxMs": 5000,
+    "usedProxy": false
+  },
+  "summary": {
+    "total": 21,
+    "L1": 5,
+    "L2": 5,
+    "L3": 5,
+    "L4": 5,
+    "qualified": 5
+  },
+  "results": [
+    {
+      "id": "c_308f173c0661",
+      "name": "艾旦 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://www.lovedan.net/api.php/provide/vod/",
+      "stage": "L4",
+      "qualified": true,
+      "score": 87,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 2269.8,
+          "totalMs": 2271,
+          "bytes": 7884,
+          "itemCount": 20,
+          "typeCount": 8,
+          "totalVideos": 193083
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 2271,
+          "score": 10
+        },
+        "L3": {
+          "ok": true,
+          "ms": 3844,
+          "detailRequestMs": 3795.3,
+          "playCandidates": 23,
+          "preferredProtocol": "hls",
+          "streamHost": "v.lfthirtytwo.com",
+          "viaFrom": "lzm3u8"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 184,
+          "chainTtfbMs": 735.1,
+          "totalMs": 1288,
+          "bytesChecked": 229172,
+          "requests": 3,
+          "score": 27,
+          "streamTries": 1,
+          "viaFrom": "lzm3u8"
+        }
+      }
+    },
+    {
+      "id": "c_c1ba5f8cb0a8",
+      "name": "金鹰 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "stage": "L4",
+      "qualified": true,
+      "score": 83,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 1650.8,
+          "totalMs": 2575.4,
+          "bytes": 7429,
+          "itemCount": 20,
+          "typeCount": 10,
+          "totalVideos": 120979
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 2575.4,
+          "score": 10
+        },
+        "L3": {
+          "ok": true,
+          "ms": 1263,
+          "detailRequestMs": 1229.3,
+          "playCandidates": 8,
+          "preferredProtocol": "hls",
+          "streamHost": "hd.kuktxu.com",
+          "viaFrom": "jinyingm3u8"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 1765.8,
+          "chainTtfbMs": 1921.1,
+          "totalMs": 3581,
+          "bytesChecked": 524288,
+          "requests": 2,
+          "score": 23,
+          "streamTries": 1,
+          "viaFrom": "jinyingm3u8"
+        }
+      }
+    },
+    {
+      "id": "c_4ea3d3a400bd",
+      "name": "优质 | 采集",
+      "probeClass": "remote-json",
+      "type": 1,
+      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "stage": "L4",
+      "qualified": true,
+      "score": 77,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 3386.4,
+          "totalMs": 3414.4,
+          "bytes": 8347,
+          "itemCount": 20,
+          "typeCount": 9,
+          "totalVideos": 111737
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 3414.4,
+          "score": 10
+        },
+        "L3": {
+          "ok": true,
+          "ms": 860,
+          "detailRequestMs": 827.5,
+          "playCandidates": 18,
+          "preferredProtocol": "hls",
+          "streamHost": "cdn.yzzy30-play.com",
+          "viaFrom": "1080zyk"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 777.6,
+          "chainTtfbMs": 2255.6,
+          "totalMs": 4410,
+          "bytesChecked": 524288,
+          "requests": 3,
+          "score": 17,
+          "streamTries": 1,
+          "viaFrom": "1080zyk"
+        }
+      }
+    },
+    {
+      "id": "c_809a824fbe5a",
+      "name": "360 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://360zy.com/api.php/provide/vod/",
+      "stage": "L4",
+      "qualified": true,
+      "score": 77,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 3472.6,
+          "totalMs": 3473.4,
+          "bytes": 6920,
+          "itemCount": 20,
+          "typeCount": 10,
+          "totalVideos": 77162
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 3473.4,
+          "score": 10
+        },
+        "L3": {
+          "ok": true,
+          "ms": 1674,
+          "detailRequestMs": 1635.4,
+          "playCandidates": 1,
+          "preferredProtocol": "hls",
+          "streamHost": "vod1.maowushi.com",
+          "viaFrom": "360zy"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 138.4,
+          "chainTtfbMs": 2503.3,
+          "totalMs": 3360,
+          "bytesChecked": 146832,
+          "requests": 3,
+          "score": 17,
+          "streamTries": 1,
+          "viaFrom": "360zy"
+        }
+      }
+    },
+    {
+      "id": "c_4f052c7b15fe",
+      "name": "无尽 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://api.wujinapi.net/api.php/provide/vod/",
+      "stage": "L4",
+      "qualified": true,
+      "score": 75,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 1268.6,
+          "totalMs": 1472.2,
+          "bytes": 7194,
+          "itemCount": 20,
+          "typeCount": 6,
+          "totalVideos": 127396
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 1472.2,
+          "score": 15
+        },
+        "L3": {
+          "ok": true,
+          "ms": 1510,
+          "detailRequestMs": 1473.5,
+          "playCandidates": 34,
+          "preferredProtocol": "hls",
+          "streamHost": "v8.ppqrrs.com",
+          "viaFrom": "wjm3u8"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 1042.2,
+          "chainTtfbMs": 4059.5,
+          "totalMs": 6258,
+          "bytesChecked": 284820,
+          "requests": 3,
+          "score": 10,
+          "streamTries": 1,
+          "viaFrom": "wjm3u8"
+        }
+      }
+    },
+    {
+      "id": "c_14b2fd316f05",
+      "name": "速播 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://subocaiji.com/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5013 milliseconds"
+        }
+      }
+    },
+    {
+      "id": "c_3bd68d97608f",
+      "name": "旺旺 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://api.wwzy.tv/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5016 milliseconds"
+        }
+      }
+    },
+    {
+      "id": "c_46452e50eed1",
+      "name": "索尼 | 采集 ",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://suoniapi.com/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5016 milliseconds"
+        }
+      }
+    },
+    {
+      "id": "c_5954ea90fb1f",
+      "name": "创享 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://ys.cxkjg.cn/api/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5007 milliseconds"
+        }
+      }
+    },
+    {
+      "id": "c_60869f86efe5",
+      "name": "天堂 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (56) Recv failure: Connection was reset"
+        }
+      }
+    },
+    {
+      "id": "c_62821d8eb88a",
+      "name": "🦋 如意影视",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://cj.rycjapi.com/api.php/provide/vod",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5013 milliseconds"
+        }
+      }
+    },
+    {
+      "id": "c_65680713d509",
+      "name": "黑木耳 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://json02.heimuer.xyz/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "status": 200,
+          "totalMs": 2252.2,
+          "error": "非 JSON 响应: <!DOCTYPE html> <html lang=\"x-default\"> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport"
+        }
+      }
+    },
+    {
+      "id": "c_69e4cf93a149",
+      "name": "暴風 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://bfzyapi.com/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5015 milliseconds"
+        }
+      }
+    },
+    {
+      "id": "c_8f82e7a70ea8",
+      "name": "量子 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://cj.lziapi.com/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        }
+      }
+    },
+    {
+      "id": "c_a6a795cd37d0",
+      "name": "茅台 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://mtzy.me/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_ILLEGAL_MESSAGE (0x80090326) - This error usually occurs when a fatal SSL/TLS alert is received (e.g. handshake failed). More detail may be available in the Windows System event log."
+        }
+      }
+    },
+    {
+      "id": "c_a7b2207b7f8f",
+      "name": "豆瓣 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://caiji.dbzy5.com/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (6) Could not resolve host: caiji.dbzy5.com"
+        }
+      }
+    },
+    {
+      "id": "c_bf93eabbe1dd",
+      "name": "非凡 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5006 milliseconds"
+        }
+      }
+    },
+    {
+      "id": "c_c571f3517200",
+      "name": "新浪 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5011 milliseconds"
+        }
+      }
+    },
+    {
+      "id": "c_c8a47e640004",
+      "name": "ikun | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (35) Recv failure: Connection was reset"
+        }
+      }
+    },
+    {
+      "id": "c_eeed5dd9fbf4",
+      "name": "四圈 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://pg.fenwe078.cf/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (6) Could not resolve host: pg.fenwe078.cf"
+        }
+      }
+    },
+    {
+      "id": "c_f988c734d4fe",
+      "name": "樱花 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod/",
+      "stage": "L0",
+      "qualified": false,
+      "score": 0,
+      "stages": {
+        "L1": {
+          "ok": false,
+          "error": "curl: (28) Connection timed out after 5010 milliseconds"
+        }
+      }
+    }
+  ]
+}

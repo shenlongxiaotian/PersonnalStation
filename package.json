@@ -6,7 +6,10 @@
   "scripts": {
     "ingest:fetch": "node ingest/fetch.mjs",
     "ingest:normalize": "node ingest/normalize.mjs",
-    "ingest": "node ingest/fetch.mjs && node ingest/normalize.mjs"
+    "ingest": "node ingest/fetch.mjs && node ingest/normalize.mjs",
+    "probe": "node probe/run.mjs",
+    "build": "node build.mjs",
+    "subscription": "node probe/run.mjs && node build.mjs"
   },
   "engines": {
     "node": ">=22"
