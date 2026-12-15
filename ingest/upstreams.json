@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "capturedAt": "2026-12-15",
+  "note": "采集上游登记表：只记录来源与观测事实，不存下载内容。observed 为 2026-12-15 实测快照。",
+  "upstreams": [
+    {
+      "id": "kstore-9877-sun",
+      "name": "sun",
+      "kind": "subscription-json",
+      "url": "https://9877.kstore.space/sun.json",
+      "enabled": true,
+      "state": "blocked",
+      "observed": {
+        "http": 403,
+        "bytes": 33,
+        "body": "access denied by file access rule"
+      },
+      "notes": "浏览器 UA + Referer 均 403；9877.kstore.vip 同路径连接被重置。待换出口或稍后重试。"
+    },
+    {
+      "id": "kstore-9763-aowu",
+      "name": "aowu",
+      "kind": "subscription-json",
+      "url": "https://9763.kstore.vip/aowu.json",
+      "enabled": true,
+      "state": "ok",
+      "observed": {
+        "http": 200,
+        "bytes": 14981,
+        "sha256": "e68119bc5a00cc218cb645e7350260dd01004e01a8d6b228a07357bce0187152"
+      },
+      "structure": {
+        "sites": 87,
+        "types": { "3": 87 },
+        "api": { "csp": 87 },
+        "lives": 7,
+        "parses": 2,
+        "spider": "https://nos.netease.com/vcloud-statistic/nrtc/c7d4ffca-14e3-489f-a385-839171aecdcf.png;md5;0b3724abbc756b8911bf54d285818b65"
+      },
+      "notes": "全部 site 的 api 是 csp_* 类名，实现在 spider 指向的伪装 .png 包里（后缀 ;md5; 为校验值）。"
+    },
+    {
+      "id": "clun-box",
+      "name": "clun box",
+      "kind": "subscription-json",
+      "url": "https://clun.top/box.json",
+      "enabled": true,
+      "state": "ok",
+      "observed": {
+        "http": 200,
+        "bytes": 31314,
+        "sha256": "7c1c0a05f81de0de2a934a0c649b5186f6d1dbda2c9146a3b9f4a755e0fe7f9f"
+      },
+      "structure": {
+        "sites": 100,
+        "types": { "3": 72, "1": 20, "missing": 8 },
+        "api": { "relative": 52, "http": 20, "csp": 20, "empty": 8 },
+        "relativePrefixes": { "py": 46, "js": 4, "lib": 2 },
+        "lives": 17,
+        "parses": 21,
+        "spider": "./jar/xs.jar"
+      },
+      "notes": "GitHub Pages 托管（仓库 cluntop 的页面仓库），Actions 自动更新。相对 api 按订阅 URL 所在目录解析；8 条无 type 的是占位条目。"
+    },
+    {
+      "id": "kstore-9280-newwex",
+      "name": "newwex",
+      "kind": "subscription-json",
+      "url": "https://9280.kstore.vip/newwex.json",
+      "enabled": true,
+      "state": "ok",
+      "dupGroup": "wex-9280",
+      "observed": {
+        "http": 200,
+        "bytes": 33620,
+        "sha256": "8f6dd408ee94461abd57f5030c3805cc60bc12f6898f8719efa7fd628e75c592"
+      },
+      "structure": {
+        "sites": 97,
+        "types": { "3": 97 },
+        "api": { "csp": 97 },
+        "lives": 2,
+        "parses": 4,
+        "spider": "http://oss4liview.moji.com/thd_file/2026/12/14/c1f772f2051e812636c91653d30093c2.jpg;md5;521eb1d932e9728845bb3649cd2b37e4"
+      },
+      "notes": "与 aiwex 内容完全相同（sha256 一致），二者只取一个。"
+    },
+    {
+      "id": "kstore-9280-aiwex",
+      "name": "aiwex",
+      "kind": "subscription-json",
+      "url": "https://9280.kstore.space/aiwex.json",
+      "enabled": false,
+      "state": "duplicate",
+      "duplicateOf": "kstore-9280-newwex",
+      "observed": {
+        "http": 200,
+        "bytes": 33620,
+        "sha256": "8f6dd408ee94461abd57f5030c3805cc60bc12f6898f8719efa7fd628e75c592"
+      },
+      "notes": "别名域名，与 newwex 字节级一致；作为备用入口保留，不进解析。"
+    },
+    {
+      "id": "fish-y456y",
+      "name": "摸鱼接口",
+      "kind": "nav-site",
+      "url": "http://fish.y456y.com",
+      "enabled": false,
+      "state": "not-subscription",
+      "observed": {
+        "http": 200,
+        "bytes": 18282,
+        "sha256": "842639f82e002cdb73bf5263aff5f84290084029b040726a2ab2a6343accf72c",
+        "title": "摸鱼接口",
+        "uniqueLinks": 39
+      },
+      "notes": "返回 HTML 导航页（数据在内嵌的 __NAV_THEME__ 里），不是订阅文件。链接里有接口页、播放器发布页、软件下载等。要作为发现源需单独写导航解析器。"
+    },
+    {
+      "id": "jk-html5-hudie",
+      "name": "蝴蝶影视",
+      "kind": "subscription-json",
+      "url": "http://jk.html-5.me//i/蝴蝶影视.txt",
+      "enabled": true,
+      "state": "ok",
+      "observed": {
+        "http": 200,
+        "bytes": 80228,
+        "sha256": "ab58914e933aa3976a27240e074a36dd50c32ce8e15ebf2c2a20c49158b6c115"
+      },
+      "structure": {
+        "sites": 317,
+        "types": { "3": 315, "1": 2 },
+        "api": { "http": 209, "csp": 108 },
+        "httpHostsTop": { "sub.lytvs.top": 188 },
+        "lives": 40,
+        "parses": 27,
+        "spider": "https://lytvs.top/py/spider.jar"
+      },
+      "notes": "扩展名 .txt 但内容是 JSON。大量 api 带 ?tk= 参数（疑似个人令牌），搬运前应脱敏；另有 108 条 csp_* 依赖 spider jar。"
+    },
+    {
+      "id": "wechat-lx-kh-v3",
+      "name": "K_H_v3.Toskysun.js",
+      "kind": "music-source",
+      "localRef": "wechat-2026-12/K_H_v3.Toskysun.js",
+      "enabled": true,
+      "state": "local",
+      "targetPipeline": "music",
+      "observed": {
+        "bytes": 68649,
+        "sha256": "9fd5a81178f0193fedb6b9156ae288fd48a053ca1e448875846d0de2cb217594",
+        "format": "lx-music-source",
+        "version": "3.0",
+        "author": "HYW & Koneko & Toskysun"
+      },
+      "notes": "使用 globalThis.lx 的事件式接口（request/on/send），是洛雪音乐类音源，不是订阅 spider 脚本。进音乐源池，不放进 sites。"
+    },
+    {
+      "id": "wechat-lx-quandouyao-v4",
+      "name": "［lx］全豆要-聚合音源v4.0.js",
+      "kind": "music-source",
+      "localRef": "wechat-2026-12/［lx］全豆要-聚合音源v4.0.js",
+      "enabled": true,
+      "state": "local",
+      "targetPipeline": "music",
+      "observed": {
+        "bytes": 99134,
+        "sha256": "d1c0086ba43389afbaafa67c3b0857528db2ea8923ba99062888f1b54afc9",
+        "format": "lx-music-source",
+        "version": "v4.0",
+        "author": "全豆要 and Gemini优化",
+        "obfuscated": true
+      },
+      "notes": "15 行、强混淆构建的聚合音源，与上一条同属音乐源池。"
+    }
+  ]
+}
