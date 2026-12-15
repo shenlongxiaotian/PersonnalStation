@@ -1,0 +1,14 @@
+{
+  "name": "personnal-station",
+  "private": true,
+  "type": "module",
+  "description": "A personal subscription source and its ingest pipeline.",
+  "scripts": {
+    "ingest:fetch": "node ingest/fetch.mjs",
+    "ingest:normalize": "node ingest/normalize.mjs",
+    "ingest": "node ingest/fetch.mjs && node ingest/normalize.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

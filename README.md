@@ -198,8 +198,8 @@ open-archive.yxjs  JavaScript · key k1 · 2.4 KB
 照着这个顺序做，基本不会卡住：
 
 1. **先确认数据源能不能直连**。用 `curl`/浏览器打开接口，看到 JSON 或 HTML 再说。
-   （如果走代理，记得给 Node 设 `NODE_USE_ENV_PROXY=1`，否则它的
-   `fetch` 不会走系统代理，会报 `fetch failed`。）
+   （如果本地要走代理，注意 Node 22.16 的 `fetch` 默认不读代理环境变量；
+   采集脚本可加 `--http curl` 让系统 curl 走代理，见 `ingest/README.md`。）
 2. **用模板生成骨架**，别从空白文件开始。
 3. **先只填 `category`**，反复调，把列表调对再往下走。
 4. **再填 `detail`**，重点是 `vod_play_from` / `vod_play_url` 的
@@ -218,4 +218,7 @@ open-archive.yxjs  JavaScript · key k1 · 2.4 KB
 |---|---|
 | `subscription.json` | 订阅入口。`sites` 点播 + `lives` 直播 |
 | `open-archive.js` | 源实现，120 行，只依赖 `req()` |
+| `ingest/` | 上游登记表、抓取/归一化脚本和说明（见 `ingest/README.md`） |
+| `pool/` | 去重、脱敏后的候选池 `candidates.json`（只登记，尚未探测可用性） |
+| `package.json` | 零依赖采集脚本的 npm 入口 |
 | `README.md` | 本文件 |

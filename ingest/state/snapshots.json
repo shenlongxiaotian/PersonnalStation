@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-15T09:36:33.556Z",
+  "upstreams": {
+    "kstore-9877-sun": {
+      "status": "blocked",
+      "url": "https://9877.kstore.space/sun.json",
+      "fetchedAt": "2026-12-15T09:36:30.462Z",
+      "attempts": 1,
+      "http": 403,
+      "error": "HTTP 403: access denied by file access rule",
+      "lastOk": null
+    },
+    "kstore-9763-aowu": {
+      "status": "ok",
+      "url": "https://9763.kstore.vip/aowu.json",
+      "fetchedAt": "2026-12-15T09:36:30.616Z",
+      "attempts": 1,
+      "http": 200,
+      "finalUrl": "https://9763.kstore.vip/aowu.json",
+      "contentType": "application/json",
+      "bytes": 14981,
+      "sha256": "e68119bc5a00cc218cb645e7350260dd01004e01a8d6b228a07357bce0187152",
+      "change": "unchanged",
+      "rawFile": "kstore-9763-aowu/raw.bin"
+    },
+    "clun-box": {
+      "status": "ok",
+      "url": "https://clun.top/box.json",
+      "fetchedAt": "2026-12-15T09:36:30.782Z",
+      "attempts": 1,
+      "http": 200,
+      "finalUrl": "https://clun.top/box.json",
+      "contentType": "application/json",
+      "bytes": 31314,
+      "sha256": "7c1c0a05f81de0de2a934a0c649b5186f6d1dbda2c9146a3b9f4a755e0fe7f9f",
+      "change": "unchanged",
+      "rawFile": "clun-box/raw.bin"
+    },
+    "kstore-9280-newwex": {
+      "status": "ok",
+      "url": "https://9280.kstore.vip/newwex.json",
+      "fetchedAt": "2026-12-15T09:36:31.658Z",
+      "attempts": 1,
+      "http": 200,
+      "finalUrl": "https://9280.kstore.vip/newwex.json",
+      "contentType": "application/json",
+      "bytes": 33620,
+      "sha256": "8f6dd408ee94461abd57f5030c3805cc60bc12f6898f8719efa7fd628e75c592",
+      "change": "unchanged",
+      "rawFile": "kstore-9280-newwex/raw.bin"
+    },
+    "jk-html5-hudie": {
+      "status": "ok",
+      "url": "http://jk.html-5.me//i/蝴蝶影视.txt",
+      "fetchedAt": "2026-12-15T09:36:31.870Z",
+      "attempts": 1,
+      "http": 200,
+      "finalUrl": "http://jk.html-5.me//i/蝴蝶影视.txt",
+      "contentType": "text/plain; charset=UTF-8",
+      "bytes": 80228,
+      "sha256": "ab58914e933aa3976a27240e074a36dd50c32ce8e15ebf2c2a20c49158b6c115",
+      "change": "unchanged",
+      "rawFile": "jk-html5-hudie/raw.bin"
+    }
+  }
+}
