@@ -1,0 +1,27 @@
+{
+  "sites": [
+    {
+      "key": "open-archive",
+      "name": "开放影视库",
+      "type": 3,
+      "api": "./open-archive.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ],
+  "lives": [
+    {
+      "name": "公共直播·中国大陆",
+      "type": 0,
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "playerType": 1
+    },
+    {
+      "name": "公共直播·纪录片",
+      "type": 0,
+      "url": "https://iptv-org.github.io/iptv/categories/documentary.m3u",
+      "playerType": 1
+    }
+  ]
+}

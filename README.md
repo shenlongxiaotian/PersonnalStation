@@ -1,0 +1,221 @@
+# 开放影视库 · 订阅源（Internet Archive）
+
+这个目录是一份**已经跑通**的订阅（`subscription.json` + `open-archive.js`），
+以及把它从零做出来的方法。下面先说机制，再说怎么用。
+
+---
+
+## 一、订阅到底是什么
+
+播放器本身**不带任何片源**，它只是一个外壳。你导入的"订阅"，
+本质就是一个 JSON 文件（或它的 URL），告诉播放器：
+
+| 字段 | 作用 |
+|---|---|
+| `sites` | 点播源列表：每个源怎么拿数据、怎么搜、怎么取剧集 |
+| `lives` | 直播源：m3u / txt 频道列表 |
+| `parses` | 解析器：把"网页播放地址"还原成真实 m3u8/mp4 的服务 |
+| `flags` / `ijk` / `ads` | 播放器选项、软硬解、去广告规则 |
+
+所以"订阅源"不是视频文件，是一张**取数说明书**。视频始终从原始站点拉流。
+
+---
+
+## 二、`sites` 里四种 type 的差别
+
+这是理解"订阅源生态"的关键：
+
+| type | 名称 | `api` 填什么 | 谁来写解析逻辑 |
+|---|---|---|---|
+| **0** | CMS / 采集接口 | 一个 `.../api.php/provide/vod/` 地址 | 不用写。站点已经按标准返回 JSON |
+| **1** | 远程 JSON | 一个返回固定结构的 JSON 接口 | 不用写 |
+| **3** | JS 插件（drpy/hipy 风格） | 一个 `.js` 文件 URL | 你写 6 个函数 |
+| **4** | JAR 插件 | 一个 `.jar` URL + `--api csp_Xxx` | Java 作者写 |
+
+**type 0 是市面上 90% 订阅的来源。** 这类站用苹果 CMS（MacCMS）搭，自带一套
+`provide/vod` 接口，返回结构固定的 JSON：
+
+```
+?ac=list               → 分类列表
+?ac=videolist&t=1&pg=1 → 分类下的影片
+?ac=detail&ids=123     → 详情 + 播放地址
+?wd=关键词              → 搜索
+```
+
+写订阅的人根本不用碰网页结构，只要把域名塞进 `api` 字段就行 —— 这就是为什么
+"采集站"换域名、订阅就整批失效，也是为什么订阅需要频繁更新。
+
+**type 3 是"自己造数据"的路子。** 当目标站没有标准接口（或者你想接一个完全
+不同的数据源），就写一个 JS 文件，导出这几个函数：
+
+```js
+export default { init, home, homeVod, category, detail, search, play };
+```
+
+播放器在桌面端用 Node 跑，在手机端用 QuickJS 跑，
+所以只能用它预置的 `req()`、`pdfh`/`pdfa`（cheerio）等全局函数，
+不能用 `require`、`process`、`Buffer` 的花样用法。
+
+---
+
+## 三、一份订阅是怎么"生成"出来的
+
+真实流程是这样，跟写爬虫没区别：
+
+1. **选题材**：找一个数据稳定、授权干净的来源。
+2. **找数据入口**：优先找官方/半官方 API，其次才是抓 HTML。
+3. **映射字段**：把来源的字段翻译成 `vod_*` 字段。
+4. **写 6 个函数**：`home`（分类）、`category`（列表）、`detail`（剧集）、
+   `search`、`play`（出直链）、`homeVod`（首页推荐）。
+5. **本地验证**：完整走一遍
+   `home → category → detail → play → 拉媒体首字节`。
+6. **分发**：把 `subscription.json` 和 `.js` 扔到一个能公开访问的地址上，
+   把 URL 给用户。**订阅的本质就是一个 URL。**
+
+第 6 步是生态里最脆的一环：`api: "./open-archive.js"` 是相对路径，
+必须和 JSON 同目录托管；换了托管位置就要改路径。
+
+---
+
+## 四、本目录这份源做了什么
+
+`open-archive.js` 接的是 **Internet Archive（archive.org）的开放影片库**：
+主要是版权过期的老电影、默片、经典动画。
+
+| 方法 | 实现 |
+|---|---|
+| `home` | 返回 6 个分类（长片 / 默片 / 经典动画 / 动画短片 / 短片 / 全部） |
+| `homeVod` | 按下载量取长片首页 |
+| `category` | `advancedsearch.php` 按 collection + 分页查询，24 条/页 |
+| `detail` | `metadata/{id}` 取文件列表，筛出 mp4/m4v/webm/ogv 当剧集 |
+| `search` | `title:(关键词) AND mediatype:movies` |
+| `play` | 直接返回 `archive.org/download/...` 直链，`parse: 0` |
+
+已验证（桌面 Node 运行时 / 手机 QuickJS 运行时，两条都过）：
+
+```
+PASS 开放影视库   javascript 5.0s · MP4
+PASS 开放影视库   javascript 3.9s · MP4
+```
+
+链路包含媒体首字节校验。注意：archive.org 是用户上传的开放图书馆，
+大多数条目属公共领域或开放许可，但并非每一件都无争议，使用前可看条目的 rights 字段。
+
+---
+
+## 五、怎么用（已托管到 GitHub，公网可直接用）
+
+订阅地址（jsDelivr，推荐）：
+
+```
+https://cdn.jsdelivr.net/gh/shenlongxiaotian/PersonnalStation@main/subscription.json
+```
+
+备用地址（GitHub Raw）：
+
+```
+https://raw.githubusercontent.com/shenlongxiaotian/PersonnalStation/main/subscription.json
+```
+
+在播放器的「设置 › 订阅」里填上面任意一个地址即可，
+**不需要电脑开着，也不需要同 Wi-Fi**。
+
+原理：仓库根目录同时放着 `subscription.json` 和 `open-archive.js`，
+`subscription.json` 里 `api` 写的是 `./open-archive.js`，
+播放器按订阅地址所在目录解析成
+`https://cdn.jsdelivr.net/gh/.../open-archive.js`。
+**JSON 和 JS 必须同目录**，少一个就会报"依赖 open-archive.js"。
+
+更新订阅：改完仓库里的文件（push 到 `main`）即可。
+jsDelivr 的 `@main` 有缓存，若没立刻生效可访问
+`https://purge.jsdelivr.net/gh/shenlongxiaotian/PersonnalStation@main/subscription.json` 清缓存，
+或改用 commit 号 / `@latest`。
+
+---
+
+## 六、这套机制的现实约束
+
+- **采集站换域名就全挂**：`api` 写死域名，没有自动发现机制，只能等订阅作者更新。
+- **解析器是另一条命脉**：很多源的 `play` 只能给出网页地址，需要 `parses`
+  里的解析服务二次转换；解析服务挂了，源看起来"能搜到但播不了"。
+- **跨源搜索是并发的**：所有 `searchable: 1` 的源同时被搜，结果陆续合并。
+  所以源越多，首屏越慢，也越容易触发限流。
+- **手机端运行时更窄**：QuickJS 没有 Node 的完整 API，堆也小，
+  抓大页面、跑重正则的源在手机上会比桌面上更容易崩。
+- **法律边界**：订阅源只是说明书，但指向盗版站和指向 archive.org
+  是两件事。这个目录里的示例刻意选了后者。
+
+---
+
+## 七、直播源（`lives`）
+
+同一份 JSON 里还能带直播。`lives` 和 `sites` 是平行的，互不影响：
+
+```json
+"lives": [
+  { "name": "公共直播·中国大陆", "type": 0,
+    "url": "https://iptv-org.github.io/iptv/countries/cn.m3u", "playerType": 1 }
+]
+```
+
+`type: 0` = 普通的 m3u/txt 频道表，播放器自己解析。这份示例用的是
+iptv-org 的公开频道表（按国家/分类切分，一直在更新）。
+
+直播源的通病是**频道可用率很低**——列表里的地址是各家电视台的公开流，
+有地域限制、有失效、有换地址，能播的比例通常远低于 100%。这也是为什么
+直播订阅经常要"每天更新"。
+
+---
+
+## 八、私有脚本格式（`.yxjs`）
+
+生态里很多订阅作者不直接发 `.js`，而是发加密的 `.yxjs` 私有脚本。
+它只能被配套的 App 打开，别的播放器读不了，也没法反编译回源码：
+
+```
+open-archive.yxjs  JavaScript · key k1 · 2.4 KB
+```
+
+原文件 4295 字节 → 加密后 2456 字节。用的时候只需改 `api` 的指向：
+
+```json
+"api": "./open-archive.yxjs"
+```
+
+三条注意：
+
+1. **命令行工具跑不了私有脚本**，只认明文，所以流程永远是"先测明文 → 再加密"。
+2. **加密不可逆**，原文件务必留好。
+3. `k1` 是给正式版 App 的 key；`dev` 只能在调试版打开。
+
+这就是为什么你下载到的第三方订阅里，`api` 有时是 `.js`、有时是 `.yxjs`、
+有时是 `.jar` —— 前者是开源分享，后两者是"能跑但看不懂"。
+
+---
+
+## 九、自己新增一个源的检查清单
+
+照着这个顺序做，基本不会卡住：
+
+1. **先确认数据源能不能直连**。用 `curl`/浏览器打开接口，看到 JSON 或 HTML 再说。
+   （如果走代理，记得给 Node 设 `NODE_USE_ENV_PROXY=1`，否则它的
+   `fetch` 不会走系统代理，会报 `fetch failed`。）
+2. **用模板生成骨架**，别从空白文件开始。
+3. **先只填 `category`**，反复调，把列表调对再往下走。
+4. **再填 `detail`**，重点是 `vod_play_from` / `vod_play_url` 的
+   `名字$地址#名字$地址` 这个格式，写错就播不了。
+5. **`play` 能返回直链就 `parse: 0`**；只能给网页地址才需要 `parses`。
+6. **完整跑一遍检查**，必须看到 `PASS` 且带媒体类型（`MP4` / `HLS playlist`）。
+   只显示 `partial` 说明没校验到媒体字节，多半是地址不对。
+7. **用手机端运行时再跑一遍**，手机端限制更多，这一步不能省。
+8. **真机试一遍**，看有没有报错。
+
+---
+
+## 十、文件说明
+
+| 文件 | 说明 |
+|---|---|
+| `subscription.json` | 订阅入口。`sites` 点播 + `lives` 直播 |
+| `open-archive.js` | 源实现，120 行，只依赖 `req()` |
+| `README.md` | 本文件 |
