@@ -223,6 +223,7 @@ open-archive.yxjs  JavaScript · key k1 · 2.4 KB
 | `probe/run.mjs` | 对直连 API 候选做 L1–L4 探测，写 `probe/results.json` |
 | `probe/results.json` | 最近一次探测快照：只有结果、host、耗时，不含片名或播放直链 |
 | `build.mjs` | 只把通过 L4 的候选编进新订阅 |
+| `.github/workflows/probe.yml` | 定时探测并自动更新订阅（每 6 小时 / 手动触发） |
 | `dist/` | 生成的新版订阅，`subscription.json` 与它依赖的 `open-archive.js` 同目录 |
 | `package.json` | 零依赖采集脚本的 npm 入口 |
 | `README.md` | 本文件 |
@@ -246,7 +247,8 @@ https://cdn.jsdelivr.net/gh/shenlongxiaotian/PersonnalStation@main/dist/subscrip
 https://raw.githubusercontent.com/shenlongxiaotian/PersonnalStation/main/dist/subscription.json
 ```
 
-这是 2026-12-15 的单次冷测快照（无代理），名单和延迟不代表以后也如此。
+下表中的分数与耗时是 2026-12-15 的单次冷测快照（无代理），不代表以后也如此；
+实际名单由自动探测结果决定。
 `open-archive` 仍保留；`dist/open-archive.js` 就是给相对路径 `./open-archive.js` 用的。
 
 | 源 | 探测分（满分 100） | `ac=list` 总耗时 | HLS 到分片首字节累计 |
@@ -257,7 +259,20 @@ https://raw.githubusercontent.com/shenlongxiaotian/PersonnalStation/main/dist/su
 | 360 | 77 | 3.47s | 2.50s |
 | 无尽 | 75 | 1.47s | 4.06s |
 
-### 怎么重跑
+### 自动更新（已在 GitHub Actions 启用）
+
+`.github/workflows/probe.yml` 每 6 小时（以及手动点击「Run workflow」时）执行：
+
+1. `node probe/run.mjs --output probe/results.latest.json` 探测全部直连候选；
+2. `node build.mjs --results probe/results.latest.json` 生成新订阅；
+3. 若合格源少于 2 个，视为探测环境异常，保留现有订阅不发布；
+4. 仅当 `dist/subscription.json` 内容确实变化时，才同步 `probe/results.json`、
+   提交推送，并请求 `purge.jsdelivr.net` 刷新 CDN 缓存。
+
+**订阅地址始终不变**：使用方保留同一个 URL，在映匣里「刷新/更新订阅」即可获取最新内容；
+jsDelivr 对 `@main` 有缓存，推送后可能需要几分钟到几十分钟，也可临时改用 GitHub Raw 备用地址。
+
+### 本地手动重跑
 
 ```sh
 node probe/run.mjs     # 探测 21 个直连候选；默认强制直连
@@ -265,6 +280,7 @@ node build.mjs         # 只把 L1–L4 全过（qualified: true）的源写进 
 ```
 
 （等价的 npm 入口：`npm run probe`、`npm run build`、`npm run subscription`。
+build 也支持 `--results <file>` 与 `--output <file>` 指定探测结果和输出路径。
 如需本地走 Clash 等代理，可给 `probe/run.mjs` 加 `--proxy http://127.0.0.1:7897`；
 默认探测是直连，结果里的 `options.usedProxy` 会记录是否走代理。）
 

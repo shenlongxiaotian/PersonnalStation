@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 把探测通过（qualified === true）的直连候选编进新的订阅，写到 dist/。
 // 输入：pool/candidates.json、probe/results.json；基础订阅仍取自根目录 subscription.json。
-// 用法：node build.mjs
+// 用法：node build.mjs [--results probe/results.json] [--output dist/subscription.json]
 
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -14,13 +14,29 @@ const ALLOWED_CLASSES = new Set(['cms-http', 'remote-json']);
 // 分类/详情/播放正常。因此发布时不让它参与关键词搜索，浏览类目仍可用。
 const SEARCH_DISABLED = new Set(['c_4f052c7b15fe']);
 
-const readJson = async (rel) => JSON.parse(await readFile(path.join(ROOT, rel), 'utf8'));
+// 支持自定义探测结果文件：CI 可以把最新探测写到临时文件，只有订阅内容真的变化时才提交。
+function parseArgs(argv) {
+  const opts = { results: 'probe/results.json', output: 'dist/subscription.json' };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--results' || a === '--output') {
+      if (i + 1 >= argv.length) throw new Error(`缺少 ${a} 的参数值`);
+      opts[a === '--results' ? 'results' : 'output'] = argv[++i];
+    } else {
+      throw new Error(`未知参数: ${a}`);
+    }
+  }
+  return opts;
+}
+
+const args = parseArgs(process.argv.slice(2));
+const readJson = async (rel) => JSON.parse(await readFile(path.resolve(ROOT, rel), 'utf8'));
 const pool = await readJson('pool/candidates.json');
-const results = await readJson('probe/results.json');
+const results = await readJson(args.results);
 const base = await readJson('subscription.json');
 
 if (results.schemaVersion !== 1 || !Array.isArray(results.results)) {
-  throw new Error('probe/results.json 不是受支持的格式，先运行 node probe/run.mjs');
+  throw new Error(`${args.results} 不是受支持的格式，先运行 node probe/run.mjs`);
 }
 if (!Array.isArray(base.sites)) throw new Error('根 subscription.json 缺少 sites');
 if (!Array.isArray(pool.sites)) throw new Error('pool/candidates.json 缺少 sites');
@@ -74,8 +90,9 @@ const sites = [
   ...added.map(({ _score, _id, ...site }) => site),
 ];
 const dist = { ...base, sites };
-await mkdir(OUT_DIR, { recursive: true });
-await writeFile(path.join(OUT_DIR, 'subscription.json'), JSON.stringify(dist, null, 2) + '\n', 'utf8');
+const outPath = path.resolve(ROOT, args.output);
+await mkdir(path.dirname(outPath), { recursive: true });
+await writeFile(outPath, JSON.stringify(dist, null, 2) + '\n', 'utf8');
 
 // 基础订阅里的相对 JS 插件必须跟 JSON 同目录托管。
 for (const s of base.sites) {
@@ -84,6 +101,6 @@ for (const s of base.sites) {
   }
 }
 
-console.log(`已写入 dist/subscription.json：${base.sites.length} 个基础源 + ${added.length} 个通过验证的源`);
+console.log(`已写入 ${args.output}：${base.sites.length} 个基础源 + ${added.length} 个通过验证的源`);
 for (const s of added) console.log(`  ${String(s._score).padStart(3)} 分  ${s.name}  ${s.api}  [${s._id}]`);
 console.log(`候选总览：${results.summary?.total ?? results.results.length} 个，L1 ${results.summary?.L1 ?? '?'}，L2 ${results.summary?.L2 ?? '?'}，L3 ${results.summary?.L3 ?? '?'}，L4 ${results.summary?.L4 ?? '?'}`);

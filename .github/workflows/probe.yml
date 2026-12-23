@@ -1,0 +1,71 @@
+name: 自动探测并更新订阅
+
+# 定时重跑直连候选探测；只有 dist/subscription.json 的内容真的变化才提交推送。
+# 订阅地址保持不变，使用方刷新同一个 URL 即可获得更新后的内容。
+on:
+  schedule:
+    - cron: '23 */6 * * *'   # 每 6 小时一次（UTC）
+  workflow_dispatch:         # 支持在 GitHub 页面手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probe-subscription
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 安装 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 探测候选源（L1–L4）
+        run: node probe/run.mjs --output probe/results.latest.json
+
+      - name: 生成订阅
+        run: node build.mjs --results probe/results.latest.json
+
+      - name: 校验合格源数量并检测变更
+        id: check
+        run: |
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            const r = JSON.parse(readFileSync('probe/results.latest.json', 'utf8'));
+            console.log('探测时间:', r.generatedAt, '合格源:', r.summary.qualified, '/', r.summary.total);
+            if (r.summary.qualified < 2) {
+              console.error('合格源少于 2 个，疑似探测环境异常，保留现有订阅不发布');
+              process.exit(1);
+            }
+          "
+          if git diff --quiet -- dist/subscription.json; then
+            echo "订阅内容无变化，无需提交"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "订阅内容有变化"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 提交并推送新订阅
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          cp probe/results.latest.json probe/results.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/subscription.json probe/results.json
+          git commit -m "chore: 定时探测更新订阅 [skip ci]"
+          git push
+
+      - name: 刷新 jsDelivr 缓存
+        if: steps.check.outputs.changed == 'true'
+        continue-on-error: true
+        run: curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/dist/subscription.json"
