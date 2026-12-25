@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T23:05:23.774Z",
+  "generatedAt": "2026-12-25T06:26:34.873Z",
   "candidateSet": {
     "totalInPool": 501,
     "eligible": 21,
@@ -20,10 +20,106 @@
     "L1": 15,
     "L2": 15,
     "L3": 15,
-    "L4": 3,
-    "qualified": 3
+    "L4": 8,
+    "qualified": 8
   },
   "results": [
+    {
+      "id": "c_c571f3517200",
+      "name": "新浪 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/",
+      "stage": "L4",
+      "qualified": true,
+      "score": 100,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 252.8,
+          "totalMs": 252.9,
+          "bytes": 7358,
+          "itemCount": 20,
+          "typeCount": 6,
+          "totalVideos": 121870
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 252.9,
+          "score": 20
+        },
+        "L3": {
+          "ok": true,
+          "ms": 268,
+          "detailRequestMs": 258.5,
+          "playCandidates": 126,
+          "preferredProtocol": "hls",
+          "streamHost": "play.xluuss.com",
+          "viaFrom": "xlm3u8"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 122.5,
+          "chainTtfbMs": 230,
+          "totalMs": 264,
+          "bytesChecked": 524288,
+          "requests": 2,
+          "score": 30,
+          "streamTries": 1,
+          "viaFrom": "xlm3u8"
+        }
+      }
+    },
+    {
+      "id": "c_14b2fd316f05",
+      "name": "速播 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://subocaiji.com/api.php/provide/vod/",
+      "stage": "L4",
+      "qualified": true,
+      "score": 100,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 407.5,
+          "totalMs": 407.7,
+          "bytes": 6840,
+          "itemCount": 20,
+          "typeCount": 6,
+          "totalVideos": 121759
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 407.7,
+          "score": 20
+        },
+        "L3": {
+          "ok": true,
+          "ms": 233,
+          "detailRequestMs": 223.9,
+          "playCandidates": 2,
+          "preferredProtocol": "hls",
+          "streamHost": "play.xluuss.com",
+          "viaFrom": "subm3u8"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 155.7,
+          "chainTtfbMs": 245.8,
+          "totalMs": 285,
+          "bytesChecked": 524288,
+          "requests": 2,
+          "score": 30,
+          "streamTries": 1,
+          "viaFrom": "subm3u8"
+        }
+      }
+    },
     {
       "id": "c_f988c734d4fe",
       "name": "樱花 | 采集",
@@ -37,23 +133,23 @@
         "L1": {
           "ok": true,
           "status": 200,
-          "ttfbMs": 307.7,
-          "totalMs": 307.9,
-          "bytes": 5447,
+          "ttfbMs": 293.6,
+          "totalMs": 293.7,
+          "bytes": 5431,
           "itemCount": 20,
-          "typeCount": 9,
-          "totalVideos": 106981
+          "typeCount": 4,
+          "totalVideos": 107050
         },
         "L2": {
           "ok": true,
-          "totalMs": 307.9,
+          "totalMs": 293.7,
           "score": 20
         },
         "L3": {
           "ok": true,
-          "ms": 258,
-          "detailRequestMs": 250.4,
-          "playCandidates": 12,
+          "ms": 285,
+          "detailRequestMs": 276.2,
+          "playCandidates": 10,
           "preferredProtocol": "hls",
           "streamHost": "vod12.wgslsw.com",
           "viaFrom": "yhm3u8"
@@ -61,14 +157,62 @@
         "L4": {
           "ok": true,
           "kind": "hls",
-          "ttfbMs": 357.4,
-          "chainTtfbMs": 488.2,
-          "totalMs": 686,
+          "ttfbMs": 278.6,
+          "chainTtfbMs": 385.2,
+          "totalMs": 551,
           "bytesChecked": 240640,
           "requests": 2,
           "score": 30,
           "streamTries": 1,
           "viaFrom": "yhm3u8"
+        }
+      }
+    },
+    {
+      "id": "c_c8a47e640004",
+      "name": "ikun | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod/",
+      "stage": "L4",
+      "qualified": true,
+      "score": 97,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 177.9,
+          "totalMs": 178,
+          "bytes": 7024,
+          "itemCount": 20,
+          "typeCount": 7,
+          "totalVideos": 68182
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 178,
+          "score": 20
+        },
+        "L3": {
+          "ok": true,
+          "ms": 333,
+          "detailRequestMs": 321.6,
+          "playCandidates": 36,
+          "preferredProtocol": "hls",
+          "streamHost": "bfikuncdn.com",
+          "viaFrom": "ikm3u8"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 212.7,
+          "chainTtfbMs": 814.5,
+          "totalMs": 856,
+          "bytesChecked": 524288,
+          "requests": 3,
+          "score": 27,
+          "streamTries": 1,
+          "viaFrom": "ikm3u8"
         }
       }
     },
@@ -85,23 +229,23 @@
         "L1": {
           "ok": true,
           "status": 200,
-          "ttfbMs": 98.9,
-          "totalMs": 99.1,
-          "bytes": 6996,
+          "ttfbMs": 113.5,
+          "totalMs": 113.6,
+          "bytes": 7110,
           "itemCount": 20,
-          "typeCount": 10,
-          "totalVideos": 121808
+          "typeCount": 5,
+          "totalVideos": 121816
         },
         "L2": {
           "ok": true,
-          "totalMs": 99.1,
+          "totalMs": 113.6,
           "score": 20
         },
         "L3": {
           "ok": true,
-          "ms": 57,
-          "detailRequestMs": 49.8,
-          "playCandidates": 20,
+          "ms": 65,
+          "detailRequestMs": 56.6,
+          "playCandidates": 16,
           "preferredProtocol": "hls",
           "streamHost": "hd.kuktxu.com",
           "viaFrom": "jinyingm3u8"
@@ -109,14 +253,110 @@
         "L4": {
           "ok": true,
           "kind": "hls",
-          "ttfbMs": 152.1,
-          "chainTtfbMs": 1244,
-          "totalMs": 1619,
+          "ttfbMs": 121.9,
+          "chainTtfbMs": 1064.5,
+          "totalMs": 1116,
           "bytesChecked": 524288,
           "requests": 2,
           "score": 23,
           "streamTries": 1,
           "viaFrom": "jinyingm3u8"
+        }
+      }
+    },
+    {
+      "id": "c_69e4cf93a149",
+      "name": "暴風 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://bfzyapi.com/api.php/provide/vod/",
+      "stage": "L4",
+      "qualified": true,
+      "score": 93,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 476.2,
+          "totalMs": 476.4,
+          "bytes": 14626,
+          "itemCount": 20,
+          "typeCount": 7,
+          "totalVideos": 177289
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 476.4,
+          "score": 20
+        },
+        "L3": {
+          "ok": true,
+          "ms": 394,
+          "detailRequestMs": 384.6,
+          "playCandidates": 11,
+          "preferredProtocol": "hls",
+          "streamHost": "v.fengbao14.com",
+          "viaFrom": "bfzym3u8"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 573.7,
+          "chainTtfbMs": 1340.2,
+          "totalMs": 2122,
+          "bytesChecked": 120132,
+          "requests": 2,
+          "score": 23,
+          "streamTries": 1,
+          "viaFrom": "bfzym3u8"
+        }
+      }
+    },
+    {
+      "id": "c_8f82e7a70ea8",
+      "name": "量子 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://cj.lziapi.com/api.php/provide/vod/",
+      "stage": "L4",
+      "qualified": true,
+      "score": 91,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 810.7,
+          "totalMs": 830.4,
+          "bytes": 13477,
+          "itemCount": 20,
+          "typeCount": 7,
+          "totalVideos": 169974
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 830.4,
+          "score": 18
+        },
+        "L3": {
+          "ok": true,
+          "ms": 713,
+          "detailRequestMs": 703.7,
+          "playCandidates": 2,
+          "preferredProtocol": "hls",
+          "streamHost": "v.lzcdn46.com",
+          "viaFrom": "lzm3u8"
+        },
+        "L4": {
+          "ok": true,
+          "kind": "hls",
+          "ttfbMs": 513.4,
+          "chainTtfbMs": 1633.9,
+          "totalMs": 2657,
+          "bytesChecked": 524288,
+          "requests": 3,
+          "score": 23,
+          "streamTries": 1,
+          "viaFrom": "lzm3u8"
         }
       }
     },
@@ -133,23 +373,23 @@
         "L1": {
           "ok": true,
           "status": 200,
-          "ttfbMs": 601,
-          "totalMs": 601.1,
-          "bytes": 6834,
+          "ttfbMs": 830,
+          "totalMs": 830.1,
+          "bytes": 7195,
           "itemCount": 20,
-          "typeCount": 8,
-          "totalVideos": 77795
+          "typeCount": 9,
+          "totalVideos": 77817
         },
         "L2": {
           "ok": true,
-          "totalMs": 601.1,
+          "totalMs": 830.1,
           "score": 18
         },
         "L3": {
           "ok": true,
-          "ms": 267,
-          "detailRequestMs": 258.1,
-          "playCandidates": 15,
+          "ms": 222,
+          "detailRequestMs": 213,
+          "playCandidates": 5,
           "preferredProtocol": "hls",
           "streamHost": "vod1.maowushi.com",
           "viaFrom": "360zy"
@@ -157,55 +397,14 @@
         "L4": {
           "ok": true,
           "kind": "hls",
-          "ttfbMs": 544.4,
-          "chainTtfbMs": 2475.4,
-          "totalMs": 3673,
-          "bytesChecked": 395936,
+          "ttfbMs": 675,
+          "chainTtfbMs": 2685.5,
+          "totalMs": 3632,
+          "bytesChecked": 386720,
           "requests": 3,
           "score": 17,
           "streamTries": 1,
           "viaFrom": "360zy"
-        }
-      }
-    },
-    {
-      "id": "c_14b2fd316f05",
-      "name": "速播 | 采集",
-      "probeClass": "cms-http",
-      "type": 1,
-      "api": "https://subocaiji.com/api.php/provide/vod/",
-      "stage": "L3",
-      "qualified": false,
-      "score": 70,
-      "stages": {
-        "L1": {
-          "ok": true,
-          "status": 200,
-          "ttfbMs": 472.7,
-          "totalMs": 472.9,
-          "bytes": 6461,
-          "itemCount": 20,
-          "typeCount": 10,
-          "totalVideos": 121744
-        },
-        "L2": {
-          "ok": true,
-          "totalMs": 472.9,
-          "score": 20
-        },
-        "L3": {
-          "ok": true,
-          "ms": 255,
-          "detailRequestMs": 246.4,
-          "playCandidates": 20,
-          "preferredProtocol": "hls",
-          "streamHost": "play.xluuss.com",
-          "viaFrom": "subm3u8"
-        },
-        "L4": {
-          "ok": false,
-          "error": "curl: (92) HTTP/2 stream 1 was not closed cleanly: PROTOCOL_ERROR (err 1)",
-          "streamTries": 3
         }
       }
     },
@@ -222,31 +421,31 @@
         "L1": {
           "ok": true,
           "status": 200,
-          "ttfbMs": 96.1,
-          "totalMs": 96.3,
-          "bytes": 6957,
+          "ttfbMs": 111.1,
+          "totalMs": 111.3,
+          "bytes": 6742,
           "itemCount": 20,
-          "typeCount": 4,
-          "totalVideos": 151929
+          "typeCount": 9,
+          "totalVideos": 151962
         },
         "L2": {
           "ok": true,
-          "totalMs": 96.3,
+          "totalMs": 111.3,
           "score": 20
         },
         "L3": {
           "ok": true,
-          "ms": 105,
-          "detailRequestMs": 97,
-          "playCandidates": 1,
+          "ms": 168,
+          "detailRequestMs": 158.9,
+          "playCandidates": 11,
           "preferredProtocol": "hls",
-          "streamHost": "v15.rstu6.com",
+          "streamHost": "v14.rstu6.com",
           "viaFrom": "snm3u8"
         },
         "L4": {
           "ok": false,
           "error": "media HTTP 403",
-          "streamTries": 1
+          "streamTries": 3
         }
       }
     },
@@ -263,31 +462,31 @@
         "L1": {
           "ok": true,
           "status": 200,
-          "ttfbMs": 159.9,
-          "totalMs": 160.1,
-          "bytes": 7093,
+          "ttfbMs": 153.2,
+          "totalMs": 153.4,
+          "bytes": 6928,
           "itemCount": 20,
-          "typeCount": 4,
-          "totalVideos": 128164
+          "typeCount": 10,
+          "totalVideos": 128195
         },
         "L2": {
           "ok": true,
-          "totalMs": 160.1,
+          "totalMs": 153.4,
           "score": 20
         },
         "L3": {
           "ok": true,
-          "ms": 165,
-          "detailRequestMs": 157,
-          "playCandidates": 1,
+          "ms": 187,
+          "detailRequestMs": 178.5,
+          "playCandidates": 11,
           "preferredProtocol": "hls",
-          "streamHost": "v12.ppqrrs.com",
+          "streamHost": "v7.ppqrrs.com",
           "viaFrom": "wjm3u8"
         },
         "L4": {
           "ok": false,
           "error": "media HTTP 403",
-          "streamTries": 1
+          "streamTries": 3
         }
       }
     },
@@ -304,23 +503,23 @@
         "L1": {
           "ok": true,
           "status": 200,
-          "ttfbMs": 181.5,
-          "totalMs": 181.9,
-          "bytes": 6159,
+          "ttfbMs": 167.6,
+          "totalMs": 168,
+          "bytes": 5863,
           "itemCount": 20,
-          "typeCount": 7,
-          "totalVideos": 85808
+          "typeCount": 9,
+          "totalVideos": 85826
         },
         "L2": {
           "ok": true,
-          "totalMs": 181.9,
+          "totalMs": 168,
           "score": 20
         },
         "L3": {
           "ok": true,
-          "ms": 116,
-          "detailRequestMs": 109,
-          "playCandidates": 4,
+          "ms": 214,
+          "detailRequestMs": 205.6,
+          "playCandidates": 156,
           "preferredProtocol": "hls",
           "streamHost": "play.dyttzyv.com",
           "viaFrom": "dyttm3u8"
@@ -328,88 +527,6 @@
         "L4": {
           "ok": false,
           "error": "media HTTP 403",
-          "streamTries": 3
-        }
-      }
-    },
-    {
-      "id": "c_c8a47e640004",
-      "name": "ikun | 采集",
-      "probeClass": "cms-http",
-      "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/",
-      "stage": "L3",
-      "qualified": false,
-      "score": 70,
-      "stages": {
-        "L1": {
-          "ok": true,
-          "status": 200,
-          "ttfbMs": 160.7,
-          "totalMs": 160.9,
-          "bytes": 6893,
-          "itemCount": 20,
-          "typeCount": 8,
-          "totalVideos": 68178
-        },
-        "L2": {
-          "ok": true,
-          "totalMs": 160.9,
-          "score": 20
-        },
-        "L3": {
-          "ok": true,
-          "ms": 134,
-          "detailRequestMs": 125.5,
-          "playCandidates": 15,
-          "preferredProtocol": "hls",
-          "streamHost": "bfikuncdn.com",
-          "viaFrom": "ikm3u8"
-        },
-        "L4": {
-          "ok": false,
-          "error": "curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)",
-          "streamTries": 3
-        }
-      }
-    },
-    {
-      "id": "c_308f173c0661",
-      "name": "艾旦 | 采集",
-      "probeClass": "cms-http",
-      "type": 1,
-      "api": "https://www.lovedan.net/api.php/provide/vod/",
-      "stage": "L3",
-      "qualified": false,
-      "score": 68,
-      "stages": {
-        "L1": {
-          "ok": true,
-          "status": 200,
-          "ttfbMs": 725.3,
-          "totalMs": 725.4,
-          "bytes": 7897,
-          "itemCount": 20,
-          "typeCount": 8,
-          "totalVideos": 194172
-        },
-        "L2": {
-          "ok": true,
-          "totalMs": 725.4,
-          "score": 18
-        },
-        "L3": {
-          "ok": true,
-          "ms": 181,
-          "detailRequestMs": 171.4,
-          "playCandidates": 216,
-          "preferredProtocol": "hls",
-          "streamHost": "v.lzcdn27.com",
-          "viaFrom": "lzm3u8"
-        },
-        "L4": {
-          "ok": false,
-          "error": "media HTTP 404",
           "streamTries": 3
         }
       }
@@ -427,25 +544,25 @@
         "L1": {
           "ok": true,
           "status": 200,
-          "ttfbMs": 723.2,
-          "totalMs": 724.5,
-          "bytes": 8846,
+          "ttfbMs": 776.4,
+          "totalMs": 777.1,
+          "bytes": 8430,
           "itemCount": 20,
-          "typeCount": 4,
-          "totalVideos": 112695
+          "typeCount": 9,
+          "totalVideos": 112717
         },
         "L2": {
           "ok": true,
-          "totalMs": 724.5,
+          "totalMs": 777.1,
           "score": 18
         },
         "L3": {
           "ok": true,
-          "ms": 292,
-          "detailRequestMs": 283.7,
-          "playCandidates": 98,
+          "ms": 686,
+          "detailRequestMs": 673.3,
+          "playCandidates": 960,
           "preferredProtocol": "hls",
-          "streamHost": "cdn.yzzy31-play.com",
+          "streamHost": "svip.high20-playback.com",
           "viaFrom": "1080zyk"
         },
         "L4": {
@@ -456,165 +573,42 @@
       }
     },
     {
-      "id": "c_69e4cf93a149",
-      "name": "暴風 | 采集",
+      "id": "c_308f173c0661",
+      "name": "艾旦 | 采集",
       "probeClass": "cms-http",
       "type": 1,
-      "api": "https://bfzyapi.com/api.php/provide/vod/",
+      "api": "https://www.lovedan.net/api.php/provide/vod/",
       "stage": "L3",
       "qualified": false,
-      "score": 68,
+      "score": 65,
       "stages": {
         "L1": {
           "ok": true,
           "status": 200,
-          "ttfbMs": 507.2,
-          "totalMs": 507.5,
-          "bytes": 14775,
+          "ttfbMs": 1634.5,
+          "totalMs": 1634.6,
+          "bytes": 7875,
           "itemCount": 20,
           "typeCount": 9,
-          "totalVideos": 177276
+          "totalVideos": 194205
         },
         "L2": {
           "ok": true,
-          "totalMs": 507.5,
-          "score": 18
+          "totalMs": 1634.6,
+          "score": 15
         },
         "L3": {
           "ok": true,
-          "ms": 417,
-          "detailRequestMs": 408.1,
-          "playCandidates": 26,
+          "ms": 713,
+          "detailRequestMs": 703.7,
+          "playCandidates": 72,
           "preferredProtocol": "hls",
-          "streamHost": "v.fengbao15.com",
-          "viaFrom": "bfzym3u8"
-        },
-        "L4": {
-          "ok": false,
-          "error": "media HTTP 404",
-          "streamTries": 3
-        }
-      }
-    },
-    {
-      "id": "c_8f82e7a70ea8",
-      "name": "量子 | 采集",
-      "probeClass": "cms-http",
-      "type": 1,
-      "api": "https://cj.lziapi.com/api.php/provide/vod/",
-      "stage": "L3",
-      "qualified": false,
-      "score": 68,
-      "stages": {
-        "L1": {
-          "ok": true,
-          "status": 200,
-          "ttfbMs": 891.2,
-          "totalMs": 915.4,
-          "bytes": 11841,
-          "itemCount": 20,
-          "typeCount": 1,
-          "totalVideos": 169941
-        },
-        "L2": {
-          "ok": true,
-          "totalMs": 915.4,
-          "score": 18
-        },
-        "L3": {
-          "ok": true,
-          "ms": 700,
-          "detailRequestMs": 692.3,
-          "playCandidates": 2,
-          "preferredProtocol": "hls",
-          "streamHost": "lzv34.com",
-          "viaFrom": "lzm3u8"
-        },
-        "L4": {
-          "ok": false,
-          "error": "media HTTP 404",
-          "streamTries": 2
-        }
-      }
-    },
-    {
-      "id": "c_bf93eabbe1dd",
-      "name": "非凡 | 采集",
-      "probeClass": "cms-http",
-      "type": 1,
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
-      "stage": "L3",
-      "qualified": false,
-      "score": 68,
-      "stages": {
-        "L1": {
-          "ok": true,
-          "status": 200,
-          "ttfbMs": 768.3,
-          "totalMs": 771.2,
-          "bytes": 6019,
-          "itemCount": 20,
-          "typeCount": 8,
-          "totalVideos": 99822
-        },
-        "L2": {
-          "ok": true,
-          "totalMs": 771.2,
-          "score": 18
-        },
-        "L3": {
-          "ok": true,
-          "ms": 607,
-          "detailRequestMs": 598.7,
-          "playCandidates": 6,
-          "preferredProtocol": "hls",
-          "streamHost": "setup.ffzy-ting.com",
-          "viaFrom": "ffm3u8"
+          "streamHost": "svip.yzzy33-play.vip",
+          "viaFrom": "1080zyk"
         },
         "L4": {
           "ok": false,
           "error": "media HTTP 403",
-          "streamTries": 3
-        }
-      }
-    },
-    {
-      "id": "c_c571f3517200",
-      "name": "新浪 | 采集",
-      "probeClass": "cms-http",
-      "type": 1,
-      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/",
-      "stage": "L3",
-      "qualified": false,
-      "score": 68,
-      "stages": {
-        "L1": {
-          "ok": true,
-          "status": 200,
-          "ttfbMs": 535.2,
-          "totalMs": 535.3,
-          "bytes": 6989,
-          "itemCount": 20,
-          "typeCount": 12,
-          "totalVideos": 121855
-        },
-        "L2": {
-          "ok": true,
-          "totalMs": 535.3,
-          "score": 18
-        },
-        "L3": {
-          "ok": true,
-          "ms": 237,
-          "detailRequestMs": 228.6,
-          "playCandidates": 20,
-          "preferredProtocol": "hls",
-          "streamHost": "play.xluuss.com",
-          "viaFrom": "xlm3u8"
-        },
-        "L4": {
-          "ok": false,
-          "error": "curl: (92) HTTP/2 stream 1 was not closed cleanly: PROTOCOL_ERROR (err 1)",
           "streamTries": 3
         }
       }
@@ -632,26 +626,67 @@
         "L1": {
           "ok": true,
           "status": 200,
-          "ttfbMs": 1350.8,
-          "totalMs": 1377,
-          "bytes": 6465,
+          "ttfbMs": 1286,
+          "totalMs": 1307.6,
+          "bytes": 6274,
           "itemCount": 20,
-          "typeCount": 7,
-          "totalVideos": 92916
+          "typeCount": 9,
+          "totalVideos": 92993
         },
         "L2": {
           "ok": true,
-          "totalMs": 1377,
+          "totalMs": 1307.6,
           "score": 15
         },
         "L3": {
           "ok": true,
-          "ms": 850,
-          "detailRequestMs": 841.2,
-          "playCandidates": 4,
+          "ms": 867,
+          "detailRequestMs": 856.4,
+          "playCandidates": 196,
           "preferredProtocol": "hls",
-          "streamHost": "svip.ryplay14.com",
+          "streamHost": "svip.ryplay16.com",
           "viaFrom": "rym3u8"
+        },
+        "L4": {
+          "ok": false,
+          "error": "media HTTP 404",
+          "streamTries": 3
+        }
+      }
+    },
+    {
+      "id": "c_bf93eabbe1dd",
+      "name": "非凡 | 采集",
+      "probeClass": "cms-http",
+      "type": 1,
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
+      "stage": "L3",
+      "qualified": false,
+      "score": 65,
+      "stages": {
+        "L1": {
+          "ok": true,
+          "status": 200,
+          "ttfbMs": 1114.9,
+          "totalMs": 1116.8,
+          "bytes": 6146,
+          "itemCount": 20,
+          "typeCount": 7,
+          "totalVideos": 99830
+        },
+        "L2": {
+          "ok": true,
+          "totalMs": 1116.8,
+          "score": 15
+        },
+        "L3": {
+          "ok": true,
+          "ms": 306,
+          "detailRequestMs": 297.1,
+          "playCandidates": 20,
+          "preferredProtocol": "hls",
+          "streamHost": "super.ffzy-online6.com",
+          "viaFrom": "ffm3u8"
         },
         "L4": {
           "ok": false,
@@ -673,7 +708,7 @@
         "L1": {
           "ok": false,
           "status": 200,
-          "totalMs": 554.4,
+          "totalMs": 571.2,
           "error": "非 JSON 响应: <!DOCTYPE html> <html lang=\"zh-CN\"> <head> <title>天涯影视资源 | 海量资源永久免费</title> <meta name="
         }
       }
@@ -691,7 +726,7 @@
         "L1": {
           "ok": false,
           "status": 404,
-          "totalMs": 1334.7,
+          "totalMs": 1607.7,
           "error": "HTTP 404 "
         }
       }
@@ -709,7 +744,7 @@
         "L1": {
           "ok": false,
           "status": 403,
-          "totalMs": 214.3,
+          "totalMs": 182.9,
           "error": "HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"C"
         }
       }
