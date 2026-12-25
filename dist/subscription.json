@@ -10,24 +10,6 @@
       "filterable": 0
     },
     {
-      "key": "c_c571f3517200",
-      "name": "新浪",
-      "type": 1,
-      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "c_14b2fd316f05",
-      "name": "速播",
-      "type": 1,
-      "api": "https://subocaiji.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "c_f988c734d4fe",
       "name": "樱花",
       "type": 1,
@@ -37,12 +19,12 @@
       "filterable": 1
     },
     {
-      "key": "c_c8a47e640004",
-      "name": "ikun",
+      "key": "c_4f052c7b15fe",
+      "name": "无尽",
       "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
+      "api": "https://api.wujinapi.net/api.php/provide/vod/",
+      "searchable": 0,
+      "quickSearch": 0,
       "filterable": 1
     },
     {
@@ -55,19 +37,28 @@
       "filterable": 1
     },
     {
-      "key": "c_69e4cf93a149",
-      "name": "暴風",
+      "key": "c_46452e50eed1",
+      "name": "索尼",
       "type": 1,
-      "api": "https://bfzyapi.com/api.php/provide/vod/",
+      "api": "https://suoniapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
-      "key": "c_8f82e7a70ea8",
-      "name": "量子",
+      "key": "c_62821d8eb88a",
+      "name": "🦋 如意影视",
       "type": 1,
-      "api": "https://cj.lziapi.com/api.php/provide/vod/",
+      "api": "https://cj.rycjapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "c_bf93eabbe1dd",
+      "name": "非凡",
+      "type": 1,
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
