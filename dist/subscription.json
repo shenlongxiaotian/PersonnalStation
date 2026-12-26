@@ -28,19 +28,19 @@
       "filterable": 1
     },
     {
-      "key": "c_c1ba5f8cb0a8",
-      "name": "金鹰",
+      "key": "c_46452e50eed1",
+      "name": "索尼",
       "type": 1,
-      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "api": "https://suoniapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
-      "key": "c_46452e50eed1",
-      "name": "索尼",
+      "key": "c_c8a47e640004",
+      "name": "ikun",
       "type": 1,
-      "api": "https://suoniapi.com/api.php/provide/vod/",
+      "api": "https://ikunzyapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -55,10 +55,28 @@
       "filterable": 1
     },
     {
-      "key": "c_bf93eabbe1dd",
-      "name": "非凡",
+      "key": "c_8f82e7a70ea8",
+      "name": "量子",
       "type": 1,
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
+      "api": "https://cj.lziapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "c_c1ba5f8cb0a8",
+      "name": "金鹰",
+      "type": 1,
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "c_308f173c0661",
+      "name": "艾旦",
+      "type": 1,
+      "api": "https://www.lovedan.net/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
