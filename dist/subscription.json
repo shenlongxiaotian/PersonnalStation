@@ -28,6 +28,15 @@
       "filterable": 1
     },
     {
+      "key": "c_46452e50eed1",
+      "name": "索尼",
+      "type": 1,
+      "api": "https://suoniapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
       "key": "c_c1ba5f8cb0a8",
       "name": "金鹰",
       "type": 1,
@@ -46,10 +55,10 @@
       "filterable": 1
     },
     {
-      "key": "c_809a824fbe5a",
-      "name": "360",
+      "key": "c_69e4cf93a149",
+      "name": "暴風",
       "type": 1,
-      "api": "https://360zy.com/api.php/provide/vod/",
+      "api": "https://bfzyapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
