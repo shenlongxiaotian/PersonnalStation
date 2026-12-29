@@ -10,19 +10,10 @@
       "filterable": 0
     },
     {
-      "key": "c_c571f3517200",
-      "name": "新浪",
+      "key": "c_f988c734d4fe",
+      "name": "樱花",
       "type": 1,
-      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "c_14b2fd316f05",
-      "name": "速播",
-      "type": 1,
-      "api": "https://subocaiji.com/api.php/provide/vod/",
+      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -37,15 +28,6 @@
       "filterable": 1
     },
     {
-      "key": "c_f988c734d4fe",
-      "name": "樱花",
-      "type": 1,
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "c_c1ba5f8cb0a8",
       "name": "金鹰",
       "type": 1,
@@ -55,10 +37,10 @@
       "filterable": 1
     },
     {
-      "key": "c_308f173c0661",
-      "name": "艾旦",
+      "key": "c_bf93eabbe1dd",
+      "name": "非凡",
       "type": 1,
-      "api": "https://www.lovedan.net/api.php/provide/vod/",
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
