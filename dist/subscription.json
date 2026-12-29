@@ -37,15 +37,6 @@
       "filterable": 1
     },
     {
-      "key": "c_bf93eabbe1dd",
-      "name": "非凡",
-      "type": 1,
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "c_62821d8eb88a",
       "name": "🦋 如意影视",
       "type": 1,
