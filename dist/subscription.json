@@ -10,15 +10,6 @@
       "filterable": 0
     },
     {
-      "key": "c_c8a47e640004",
-      "name": "ikun",
-      "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "c_f988c734d4fe",
       "name": "樱花",
       "type": 1,
@@ -28,28 +19,19 @@
       "filterable": 1
     },
     {
+      "key": "c_c8a47e640004",
+      "name": "ikun",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
       "key": "c_c1ba5f8cb0a8",
       "name": "金鹰",
       "type": 1,
       "api": "https://jyzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "c_4ea3d3a400bd",
-      "name": "优质",
-      "type": 1,
-      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "c_8f82e7a70ea8",
-      "name": "量子",
-      "type": 1,
-      "api": "https://cj.lziapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
